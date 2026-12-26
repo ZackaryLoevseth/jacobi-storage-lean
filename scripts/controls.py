@@ -37,7 +37,8 @@ COPIES = [
 
 
 def run(command, path=LEAN_PATH, **options):
-    return subprocess.run([str(c) for c in command], env={**os.environ, "LEAN_PATH": path}, **options)
+    env = {**os.environ, "PATH": f"{PREFIX}/bin:{os.environ['PATH']}", "LEAN_PATH": path}
+    return subprocess.run([str(c) for c in command], env=env, **options)
 
 
 def export(module, path, output):
