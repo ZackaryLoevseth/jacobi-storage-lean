@@ -1,0 +1,158 @@
+theorem JacobiStorage.even_precision :
+  forall {p : Nat},
+  Even p → LE.le (OfNat.ofNat 4) p → And
+    (IsGLB
+      (Set.image JacobiStorage.cond
+        (Set.ofPred (fun (A : Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Real) => JacobiStorage.Crossing p A)))
+      (HSub.hSub (OfNat.ofNat 3)
+        (HDiv.hDiv (OfNat.ofNat 6)
+          (HAdd.hAdd (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 3))) (OfNat.ofNat 1)))))
+    (forall (A : Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Real),
+    JacobiStorage.Crossing p A → LT.lt
+      (HSub.hSub (OfNat.ofNat 3)
+        (HDiv.hDiv (OfNat.ofNat 6)
+          (HAdd.hAdd (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 3))) (OfNat.ofNat 1))))
+      (JacobiStorage.cond A)) :=
+  _
+
+theorem JacobiStorage.kappaInf_even :
+  forall {p : Nat},
+  Even p → LE.le (OfNat.ofNat 4) p → Eq (JacobiStorage.kappaInf p)
+    (HSub.hSub (OfNat.ofNat 3)
+      (HDiv.hDiv (OfNat.ofNat 6)
+        (HAdd.hAdd (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 3))) (OfNat.ofNat 1)))) :=
+  _
+
+theorem JacobiStorage.even_precision_bits :
+  forall {p q : Nat},
+  Even p → LE.le (OfNat.ofNat 4) p → LE.le (HAdd.hAdd p (OfNat.ofNat 3)) q → And
+    (IsLeast
+      (Set.image JacobiStorage.cond
+        (Set.ofPred
+          (fun (A : Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Real) =>
+          And (JacobiStorage.Crossing p A) (JacobiStorage.HasBits q A))))
+      (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 3) (JacobiStorage.gridEntry p q)))
+        (HSub.hSub (OfNat.ofNat 1) (JacobiStorage.gridEntry p q))))
+    (forall (A : Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Real),
+    JacobiStorage.Crossing p A → JacobiStorage.HasBits q A → Eq (JacobiStorage.cond A)
+        (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 3) (JacobiStorage.gridEntry p q)))
+          (HSub.hSub (OfNat.ofNat 1) (JacobiStorage.gridEntry p q))) →
+    Exists
+      (fun (e : Fin (OfNat.ofNat 4) → Real) =>
+      And (forall (i : Fin (OfNat.ofNat 4)), Or (Eq (e i) (OfNat.ofNat 1)) (Eq (e i) (Neg.neg (OfNat.ofNat 1))))
+        (forall (i j : Fin (OfNat.ofNat 4)),
+        Ne i j → Eq (A i j) (HMul.hMul (HMul.hMul (e i) (e j)) (JacobiStorage.gridEntry p q))))) :=
+  _
+
+theorem JacobiStorage.even_precision_bits_iff :
+  forall {p q : Nat},
+  Even p → LE.le (OfNat.ofNat 4) p → LE.le (HAdd.hAdd p (OfNat.ofNat 3)) q → (forall (A :
+      Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Real),
+  Iff
+    (And (JacobiStorage.Crossing p A)
+      (And (JacobiStorage.HasBits q A)
+        (Eq (JacobiStorage.cond A)
+          (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 3) (JacobiStorage.gridEntry p q)))
+            (HSub.hSub (OfNat.ofNat 1) (JacobiStorage.gridEntry p q))))))
+    (And (forall (i : Fin (OfNat.ofNat 4)), Eq (A i i) (OfNat.ofNat 1))
+      (Exists
+        (fun (e : Fin (OfNat.ofNat 4) → Real) =>
+        And (forall (i : Fin (OfNat.ofNat 4)), Or (Eq (e i) (OfNat.ofNat 1)) (Eq (e i) (Neg.neg (OfNat.ofNat 1))))
+          (forall (i j : Fin (OfNat.ofNat 4)),
+          Ne i j → Eq (A i j) (HMul.hMul (HMul.hMul (e i) (e j)) (JacobiStorage.gridEntry p q))))))) :=
+  _
+
+theorem JacobiStorage.odd_precision :
+  forall {p : Nat},
+  Odd p → LE.le (OfNat.ofNat 5) p → And
+    (LE.le
+      (HSub.hSub (OfNat.ofNat 3)
+        (HDiv.hDiv (HSub.hSub (OfNat.ofNat 3) (HDiv.hDiv (OfNat.ofNat 3) (Real.sqrt (OfNat.ofNat 2))))
+          (HSub.hSub (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 1)))
+            (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 4))))) (JacobiStorage.kappaInf p))
+    (LE.le (JacobiStorage.kappaInf p)
+      (HAdd.hAdd
+        (HSub.hSub (OfNat.ofNat 3)
+          (HDiv.hDiv (HSub.hSub (OfNat.ofNat 3) (HDiv.hDiv (OfNat.ofNat 3) (Real.sqrt (OfNat.ofNat 2))))
+            (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 1)))))
+        (HDiv.hDiv (OfNat.ofNat 5)
+          (HPow.hPow (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 1))) (OfNat.ofNat 2))))) :=
+  _
+
+theorem JacobiStorage.odd_lower :
+  forall {p : Nat},
+  Odd p → LE.le (OfNat.ofNat 5) p → (forall {A : Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Real},
+  JacobiStorage.Crossing p A → LE.le
+    (HSub.hSub (OfNat.ofNat 3)
+      (HDiv.hDiv (HSub.hSub (OfNat.ofNat 3) (HDiv.hDiv (OfNat.ofNat 3) (Real.sqrt (OfNat.ofNat 2))))
+        (HSub.hSub (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 1)))
+          (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 4))))) (JacobiStorage.cond A)) :=
+  _
+
+theorem JacobiStorage.odd_pattern :
+  forall {p : Nat},
+  Odd p → LE.le (OfNat.ofNat 5) p → (forall {A : Matrix (Fin (OfNat.ofNat 4)) (Fin (OfNat.ofNat 4)) Real},
+  JacobiStorage.Crossing p A → LT.lt (JacobiStorage.cond A)
+      (HSub.hSub (OfNat.ofNat 3)
+        (HDiv.hDiv (OfNat.ofNat 3)
+          (HSub.hSub (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 1))))
+            (OfNat.ofNat 1)))) →
+  Exists
+    (fun (H : Int) =>
+    And
+      (Eq (HMul.hMul (OfNat.ofNat 3) H)
+        (HAdd.hAdd (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 1))) (OfNat.ofNat 2)))
+      (Exists
+        (fun (e : Fin (OfNat.ofNat 4) → Real) =>
+        And (forall (i : Fin (OfNat.ofNat 4)), Or (Eq (e i) (OfNat.ofNat 1)) (Eq (e i) (Neg.neg (OfNat.ofNat 1))))
+          (Exists
+            (fun (i : Fin (OfNat.ofNat 4)) =>
+            Exists
+              (fun (j : Fin (OfNat.ofNat 4)) =>
+              Exists
+                (fun (k : Fin (OfNat.ofNat 4)) =>
+                Exists
+                  (fun (l : Fin (OfNat.ofNat 4)) =>
+                  And (Ne i j)
+                    (And (Ne i k)
+                      (And (Ne i l)
+                        (And (Ne j k)
+                          (And (Ne j l)
+                            (And (Ne k l)
+                              (And
+                                (Eq (JacobiStorage.roundSig p (A i j))
+                                  (HMul.hMul (HMul.hMul (e i) (e j))
+                                    (HDiv.hDiv (Int.cast H) (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 1))))))
+                                (And
+                                  (Eq (JacobiStorage.roundSig p (A i k))
+                                    (HMul.hMul (HMul.hMul (e i) (e k))
+                                      (HDiv.hDiv (Int.cast H)
+                                        (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 1))))))
+                                  (And
+                                    (Eq (JacobiStorage.roundSig p (A i l))
+                                      (HMul.hMul (HMul.hMul (e i) (e l))
+                                        (HDiv.hDiv (HSub.hSub (Int.cast H) (OfNat.ofNat 1))
+                                          (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 1))))))
+                                    (And
+                                      (Eq (JacobiStorage.roundSig p (A j k))
+                                        (HMul.hMul (HMul.hMul (e j) (e k))
+                                          (HDiv.hDiv (Int.cast H)
+                                            (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 1))))))
+                                      (And
+                                        (Eq (JacobiStorage.roundSig p (A j l))
+                                          (HMul.hMul (HMul.hMul (e j) (e l))
+                                            (HDiv.hDiv (HSub.hSub (Int.cast H) (OfNat.ofNat 1))
+                                              (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd p (OfNat.ofNat 1))))))
+                                        (Eq (JacobiStorage.roundSig p (A k l))
+                                          (HMul.hMul (HMul.hMul (e k) (e l))
+                                            (HDiv.hDiv (HSub.hSub (Int.cast H) (OfNat.ofNat 2))
+                                              (HPow.hPow (OfNat.ofNat 2)
+                                                (HAdd.hAdd p (OfNat.ofNat 1))))))))))))))))))))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
