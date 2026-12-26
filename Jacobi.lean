@@ -1,2 +1,4 @@
-import Jacobi.EvenAttained
-import Jacobi.OddUpper
+module
+
+public import Jacobi.EvenAttained
+public import Jacobi.OddUpper

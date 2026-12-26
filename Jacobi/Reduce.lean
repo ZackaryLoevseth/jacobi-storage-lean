@@ -1,10 +1,14 @@
-import Jacobi.Rounding
+module
+
+public import Jacobi.Rounding
 
 /-!
 The reduction lemma: a crossing with condition number below 3 has, after a diagonal sign
 conjugation, positive entries that round to `H - d` with small deficits `d`.
 Everything is scaled by `D = 2 ^ (p + 1)`.
 -/
+
+@[expose] public section
 
 namespace JacobiStorage
 

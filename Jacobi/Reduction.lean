@@ -1,6 +1,10 @@
-import Jacobi.Reduce
+module
+
+public import Jacobi.Reduce
 
 /-! The reduction lemma itself. -/
+
+@[expose] public section
 
 namespace JacobiStorage
 

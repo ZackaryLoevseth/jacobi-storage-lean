@@ -1,6 +1,10 @@
-import Jacobi.Odd
+module
+
+public import Jacobi.Odd
 
 /-! Theorem 2: the upper bound, and both bounds together. -/
+
+@[expose] public section
 
 namespace JacobiStorage
 

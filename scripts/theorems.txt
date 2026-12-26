@@ -1,0 +1,17 @@
+# The compared statements (Challenge.lean, proved in Solution.lean)
+JacobiStorage.theorem_1
+JacobiStorage.theorem_1_bits
+JacobiStorage.theorem_2
+JacobiStorage.theorem_2_pattern
+
+# Theorem 1
+JacobiStorage.even_precision
+JacobiStorage.kappaInf_even
+JacobiStorage.even_precision_bits
+JacobiStorage.even_precision_bits_iff
+# Theorem 2
+JacobiStorage.odd_precision
+JacobiStorage.odd_lower
+JacobiStorage.odd_pattern
+# Lemma 4
+JacobiStorage.reduction

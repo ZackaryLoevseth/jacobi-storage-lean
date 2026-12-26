@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "JacobiStorage.theorem_1",
+    "JacobiStorage.theorem_1_bits",
+    "JacobiStorage.theorem_2",
+    "JacobiStorage.theorem_2_pattern"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

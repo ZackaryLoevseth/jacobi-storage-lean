@@ -1,76 +1,12 @@
-@even_precision : ∀ {p : ℕ},
-  Even p →
-    4 ≤ p →
-      IsGLB (JacobiStorage.cond '' {A | Crossing p A}) (3 - 6 / (2 ^ (p + 3) + 1)) ∧
-        ∀ (A : Matrix (Fin 4) (Fin 4) ℝ), Crossing p A → 3 - 6 / (2 ^ (p + 3) + 1) < JacobiStorage.cond A
+'JacobiStorage.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobiStorage.theorem_1_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobiStorage.theorem_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JacobiStorage.theorem_2_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JacobiStorage.even_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
-@kappaInf_even : ∀ {p : ℕ}, Even p → 4 ≤ p → kappaInf p = 3 - 6 / (2 ^ (p + 3) + 1)
 'JacobiStorage.kappaInf_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-@even_precision_bits : ∀ {p q : ℕ},
-  Even p →
-    4 ≤ p →
-      p + 3 ≤ q →
-        IsLeast (JacobiStorage.cond '' {A | Crossing p A ∧ HasBits q A})
-            ((1 + 3 * gridEntry p q) / (1 - gridEntry p q)) ∧
-          ∀ (A : Matrix (Fin 4) (Fin 4) ℝ),
-            Crossing p A →
-              HasBits q A →
-                JacobiStorage.cond A = (1 + 3 * gridEntry p q) / (1 - gridEntry p q) →
-                  ∃ e, (∀ (i : Fin 4), e i = 1 ∨ e i = -1) ∧ ∀ (i j : Fin 4), i ≠ j → A i j = e i * e j * gridEntry p q
 'JacobiStorage.even_precision_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
-@even_precision_bits_iff : ∀ {p q : ℕ},
-  Even p →
-    4 ≤ p →
-      p + 3 ≤ q →
-        ∀ (A : Matrix (Fin 4) (Fin 4) ℝ),
-          Crossing p A ∧ HasBits q A ∧ JacobiStorage.cond A = (1 + 3 * gridEntry p q) / (1 - gridEntry p q) ↔
-            (∀ (i : Fin 4), A i i = 1) ∧
-              ∃ e, (∀ (i : Fin 4), e i = 1 ∨ e i = -1) ∧ ∀ (i j : Fin 4), i ≠ j → A i j = e i * e j * gridEntry p q
 'JacobiStorage.even_precision_bits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-@odd_precision : ∀ {p : ℕ},
-  Odd p →
-    5 ≤ p →
-      3 - (3 - 3 / √2) / (2 ^ (p + 1) - 3 / 4) ≤ kappaInf p ∧
-        kappaInf p ≤ 3 - (3 - 3 / √2) / 2 ^ (p + 1) + 5 / (2 ^ (p + 1)) ^ 2
 'JacobiStorage.odd_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
-@odd_lower : ∀ {p : ℕ},
-  Odd p →
-    5 ≤ p →
-      ∀ {A : Matrix (Fin 4) (Fin 4) ℝ}, Crossing p A → 3 - (3 - 3 / √2) / (2 ^ (p + 1) - 3 / 4) ≤ JacobiStorage.cond A
 'JacobiStorage.odd_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-@odd_pattern : ∀ {p : ℕ},
-  Odd p →
-    5 ≤ p →
-      ∀ {A : Matrix (Fin 4) (Fin 4) ℝ},
-        Crossing p A →
-          JacobiStorage.cond A < 3 - 3 / (4 * 2 ^ (p + 1) - 1) →
-            ∃ H,
-              3 * H = 2 ^ (p + 1) + 2 ∧
-                ∃ e,
-                  (∀ (i : Fin 4), e i = 1 ∨ e i = -1) ∧
-                    ∃ i j k l,
-                      i ≠ j ∧
-                        i ≠ k ∧
-                          i ≠ l ∧
-                            j ≠ k ∧
-                              j ≠ l ∧
-                                k ≠ l ∧
-                                  roundSig p (A i j) = e i * e j * (↑H / 2 ^ (p + 1)) ∧
-                                    roundSig p (A i k) = e i * e k * (↑H / 2 ^ (p + 1)) ∧
-                                      roundSig p (A i l) = e i * e l * ((↑H - 1) / 2 ^ (p + 1)) ∧
-                                        roundSig p (A j k) = e j * e k * (↑H / 2 ^ (p + 1)) ∧
-                                          roundSig p (A j l) = e j * e l * ((↑H - 1) / 2 ^ (p + 1)) ∧
-                                            roundSig p (A k l) = e k * e l * ((↑H - 2) / 2 ^ (p + 1))
 'JacobiStorage.odd_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
-@reduction : ∀ {p : ℕ} {A : Matrix (Fin 4) (Fin 4) ℝ},
-  Crossing p A →
-    JacobiStorage.cond A < 3 →
-      ∀ {D : ℝ},
-        D = 2 ^ (p + 1) →
-          ∀ {H N : ℤ},
-            3 * ↑H = D + 1 ∧ N = 2 ∧ 32 ≤ D ∨ 3 * ↑H = D + 2 ∧ N = 4 ∧ 64 ≤ D →
-              ∃ e d,
-                (∀ (i : Fin 4), e i = 1 ∨ e i = -1) ∧
-                  Pos D H N (D * sInf (spectrum ℝ A)) (D * sSup (spectrum ℝ A)) (fun i j => e i * e j * (D * A i j)) d ∧
-                    ∀ (i j : Fin 4), i ≠ j → D / 4 ≤ e i * e j * (D * A i j) ∧ e i * e j * (D * A i j) < D / 2
 'JacobiStorage.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

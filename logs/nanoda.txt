@@ -1,5 +1,0 @@
-2026-12-25 23:38
-theorems: JacobiStorage.even_precision JacobiStorage.kappaInf_even JacobiStorage.even_precision_bits JacobiStorage.even_precision_bits_iff JacobiStorage.odd_precision JacobiStorage.odd_lower JacobiStorage.odd_pattern
-check:   exit code 0: Checked 37250 declarations with no errors
-control: exit code 1: Error: export file declares unpermitted axiom "Classical.choice"
-RESULT: accepted, and the control was refused

@@ -1,9 +1,13 @@
-import Jacobi.Reduction
+module
+
+public import Jacobi.Reduction
 
 /-!
 Even precision: if at most two edges are not high, then `K m ≤ M`, with equality only if all
 entries equal `g`.
 -/
+
+@[expose] public section
 
 namespace JacobiStorage
 

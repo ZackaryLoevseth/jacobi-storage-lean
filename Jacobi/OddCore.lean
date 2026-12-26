@@ -1,9 +1,13 @@
-import Jacobi.EvenCore
+module
+
+public import Jacobi.EvenCore
 
 /-!
 Odd precision, lower bound: below `τ = 3 - 3 / (4 D - 1)` only one rounded pattern is left, and
 for that pattern the certificate gives `M - 3 m ≥ -(2 - √2)`.
 -/
+
+@[expose] public section
 
 namespace JacobiStorage
 

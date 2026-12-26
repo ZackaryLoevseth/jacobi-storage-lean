@@ -1,8 +1,12 @@
-import Jacobi.Basic
+module
+
+public import Jacobi.Basic
 
 /-!
 What the proof uses about rounding.  Entries `a` are looked at as `D * a` with `D = 2 ^ (p + 1)`.
 -/
+
+@[expose] public section
 
 namespace JacobiStorage
 

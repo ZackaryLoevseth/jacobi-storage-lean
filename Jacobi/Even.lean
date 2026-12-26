@@ -1,6 +1,10 @@
-import Jacobi.EvenCore
+module
+
+public import Jacobi.EvenCore
 
 /-! Theorem 1: even precision. -/
+
+@[expose] public section
 
 namespace JacobiStorage
 

@@ -1,7 +1,11 @@
-import Jacobi.OddCore
-import Jacobi.Even
+module
+
+public import Jacobi.OddCore
+public import Jacobi.Even
 
 /-! Theorem 2: odd precision. -/
+
+@[expose] public section
 
 namespace JacobiStorage
 

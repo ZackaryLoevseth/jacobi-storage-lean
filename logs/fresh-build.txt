@@ -1,56 +1,21 @@
-Files of this package compiled one by one with lean, from an empty output folder, against a built Mathlib v4.37.0-rc1. macOS, 25 December 2026 (Pacific time).
+All files compiled one by one with lean, from an empty output folder, against a built Mathlib v4.37.0-rc1. macOS, 26 December 2026.
+Challenge.lean was compiled without the options of this project.
 Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
-Basic: exit 0, 36 s, errors 0, sorry 0
-Rounding: exit 0, 19 s, errors 0, sorry 0
-Reduce: exit 0, 40 s, errors 0, sorry 0
-Reduction: exit 0, 78 s, errors 0, sorry 0
-EvenCore: exit 0, 40 s, errors 0, sorry 0
-Even: exit 0, 49 s, errors 0, sorry 0
-EvenBits: exit 0, 36 s, errors 0, sorry 0
-EvenAttained: exit 0, 38 s, errors 0, sorry 0
-OddCore: exit 0, 59 s, errors 0, sorry 0
-Odd: exit 0, 23 s, errors 0, sorry 0
-OddUpper: exit 0, 55 s, errors 0, sorry 0
-Axioms: exit 0, 17 s, errors 0, sorry 0
 
-Warnings:
-   2 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-   1 Jacobi/Rounding.lean:67:52: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-   1 Jacobi/Rounding.lean:67:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-   1 Jacobi/Rounding.lean:45:60: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-   1 Jacobi/Reduction.lean:212:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-   1 Jacobi/Reduction.lean:175:6: warning: Unused tactic linter: `beta_reduce` does not change the goal.
-   1 Jacobi/Reduce.lean:112:82: warning: Unused tactic linter: `skip` does not change the goal.
-   1 Jacobi/Reduce.lean:111:65: warning: Unused tactic linter: `skip` does not change the goal.
-   1 Jacobi/OddCore.lean:88:2: warning: Unused tactic linter: `beta_reduce  at f2` does not change the goal.
-   1 Jacobi/OddCore.lean:87:4: warning: Unused tactic linter: `beta_reduce` does not change the goal.
-   1 Jacobi/OddCore.lean:68:78: warning: Unused tactic linter: `skip` does not change the goal.
-   1 Jacobi/OddCore.lean:66:80: warning: Unused tactic linter: `skip` does not change the goal.
-   1 Jacobi/OddCore.lean:65:64: warning: Unused tactic linter: `skip` does not change the goal.
-   1 Jacobi/OddCore.lean:181:75: warning: Unused tactic linter: `<;>` can be removed.
-   1 Jacobi/OddCore.lean:179:80: warning: Unused tactic linter: `skip` does not change the goal.
-   1 Jacobi/OddCore.lean:177:82: warning: Unused tactic linter: `skip` does not change the goal.
-   1 Jacobi/OddCore.lean:176:66: warning: Unused tactic linter: `skip` does not change the goal.
-   1 Jacobi/Odd.lean:147:42: warning: Variable name `hs` is not explicitly referenced.
-   1 Jacobi/EvenCore.lean:97:12: warning: Unused tactic linter: `beta_reduce` does not change the goal.
-   1 Jacobi/EvenCore.lean:80:12: warning: Unused tactic linter: `beta_reduce` does not change the goal.
-   1 Jacobi/EvenCore.lean:66:30: warning: Unused tactic linter: `beta_reduce` does not change the goal.
-   1 Jacobi/EvenCore.lean:34:78: warning: Unused tactic linter: `skip` does not change the goal.
-   1 Jacobi/EvenCore.lean:32:80: warning: Unused tactic linter: `skip` does not change the goal.
-   1 Jacobi/EvenCore.lean:31:64: warning: Unused tactic linter: `skip` does not change the goal.
-   1 Jacobi/EvenCore.lean:189:162: warning: Unused tactic linter: `exact sw2 h23` is never executed.
-   1 Jacobi/EvenCore.lean:189:162: warning: this tactic is never executed
-   1 Jacobi/EvenCore.lean:185:126: warning: Unused tactic linter: `exact sw1 h01` does not change the goal.
-   1 Jacobi/EvenCore.lean:183:201: warning: Unused tactic linter: `exact sw2 h23` is never executed.
-   1 Jacobi/EvenCore.lean:183:201: warning: this tactic is never executed
-   1 Jacobi/EvenCore.lean:183:126: warning: Unused tactic linter: `exact sw1 h01` does not change the goal.
-   1 Jacobi/EvenCore.lean:173:201: warning: Unused tactic linter: `exact sw2 h13` is never executed.
-   1 Jacobi/EvenCore.lean:173:201: warning: this tactic is never executed
-   1 Jacobi/EvenCore.lean:173:158: warning: Unused tactic linter: `exact sw2 h12` is never executed.
-   1 Jacobi/EvenCore.lean:173:158: warning: this tactic is never executed
-   1 Jacobi/EvenCore.lean:169:169: warning: Unused tactic linter: `exact sw1 h12` does not change the goal.
-   1 Jacobi/EvenCore.lean:169:126: warning: Unused tactic linter: `exact sw1 h02` does not change the goal.
-   1 Jacobi/EvenCore.lean:167:154: warning: Unused tactic linter: `exact sw2 h12` is never executed.
-   1 Jacobi/EvenCore.lean:167:154: warning: this tactic is never executed
-   1 Jacobi/EvenCore.lean:166:240: warning: Unused tactic linter: `exact sw2 h13` is never executed.
-   1 Jacobi/EvenCore.lean:166:240: warning: this tactic is never executed
+Jacobi/Definitions: exit 0, 11 s, errors 0, sorry 0
+Jacobi/Basic: exit 0, 4 s, errors 0, sorry 0
+Jacobi/Rounding: exit 0, 3 s, errors 0, sorry 0
+Jacobi/Reduce: exit 0, 3 s, errors 0, sorry 0
+Jacobi/Reduction: exit 0, 34 s, errors 0, sorry 0
+Jacobi/EvenCore: exit 0, 6 s, errors 0, sorry 0
+Jacobi/Even: exit 0, 4 s, errors 0, sorry 0
+Jacobi/EvenBits: exit 0, 8 s, errors 0, sorry 0
+Jacobi/OddCore: exit 0, 13 s, errors 0, sorry 0
+Jacobi/EvenAttained: exit 0, 3 s, errors 0, sorry 0
+Jacobi/Odd: exit 0, 3 s, errors 0, sorry 0
+Jacobi/OddUpper: exit 0, 13 s, errors 0, sorry 0
+Jacobi: exit 0, 2 s, errors 0, sorry 0
+Solution: exit 0, 2 s, errors 0, sorry 0
+Challenge: exit 0, 2 s, errors 0, sorry 4 (the four statements)
+
+Warnings: tactics that change nothing or are never executed in the case distinctions that a script wrote out, four old names of lemmas (`if_pos`, `if_neg`), two unused variable names.

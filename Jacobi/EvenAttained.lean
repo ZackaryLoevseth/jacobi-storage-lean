@@ -1,6 +1,10 @@
-import Jacobi.EvenBits
+module
+
+public import Jacobi.EvenBits
 
 /-! Theorem 1, inputs with `q` bits: the matrices that attain the minimum, in both directions. -/
+
+@[expose] public section
 
 open Matrix
 

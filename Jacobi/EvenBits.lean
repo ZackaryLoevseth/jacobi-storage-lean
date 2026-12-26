@@ -1,15 +1,12 @@
-import Jacobi.Even
+module
+
+public import Jacobi.Even
 
 /-! Theorem 1, second part: even precision `p`, input numbers with `q ≥ p + 3` significant bits. -/
 
+@[expose] public section
+
 namespace JacobiStorage
-
-/-- all entries are numbers with `q` significant bits -/
-def HasBits (q : ℕ) (A : Matrix (Fin 4) (Fin 4) ℝ) : Prop := ∀ i j, roundSig q (A i j) = A i j
-
-/-- the smallest entry with `q` bits that is stored as `H / D`: `6 D a = 2 D - 1 + 6 * 2 ^ p / 2 ^ q` -/
-noncomputable def gridEntry (p q : ℕ) : ℝ :=
-  ((2 * 2 ^ (p + 1) - 1) / 6 + 2 ^ p / 2 ^ q) / 2 ^ (p + 1)
 
 /-- **Theorem 1 for inputs with `q` bits.**  Let `p ≥ 4` be even and `q ≥ p + 3`.  Among the crossings
 whose entries have `q` significant bits the condition number has a minimum.  It is attained exactly
