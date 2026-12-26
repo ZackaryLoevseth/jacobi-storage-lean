@@ -1,0 +1,11 @@
+`scripts/verify-comparator.sh` on GitHub, 26 December 2026, Lean 4.37.0-rc1: `lake comparator` compares `Solution.lean`
+with `Challenge.lean`.  It allows the axioms propext, Quot.sound and Classical.choice and runs two further checkers.
+
+Running con-ron kernel on solution
+con-ron: accepted 35494 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

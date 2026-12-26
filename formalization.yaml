@@ -1,0 +1,198 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "When storing the matrix breaks a Jacobi iteration: the critical condition number for 4x4 matrices"
+  description: >-
+    Let A be a real symmetric positive definite 4x4 matrix with unit diagonal whose Jacobi iteration
+    converges, and round every entry once to p significant bits, to nearest with ties to even. The
+    exact iteration with the rounded matrix can diverge. This project proves how small the condition
+    number of such a matrix A can be. For even p at least 4 the infimum is exactly 3 - 6/(2^(p+3) +
+    1), and it is not attained. If, still for even p, the entries of A may have at most q
+    significant bits, where q is at least p + 3, there is a minimum; the project gives its value and
+    all matrices that attain it. For odd p at least 5, with D = 2^(p+1) and C = 3 - 3/sqrt(2), the
+    infimum lies between 3 - C/(D - 3/4) and 3 - C/D + 5/D^2, and every such matrix with condition
+    number below 3 - 3/(4D - 1) has the same rounded entries, up to the order of the indices and a
+    change of signs. Without rounding, the iteration can fail to converge only if the condition
+    number is at least 3 (Arioli and Romani 1985). The exponent of the rounded numbers is not
+    limited. These are Theorems 1 and 2 of the paper https://hexagonmath.org/2612.08275.
+  authors:
+    - "Zackary Loevseth"
+  responsible_maintainers:
+    - "Zackary Loevseth"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: [math.NA]
+  msc2020: [65F10, 65G50, 15A12]
+
+sources:
+  - title: "When storing the matrix breaks a Jacobi iteration: the critical condition number for 4x4 matrices"
+    authors:
+      - "Zackary Loevseth"
+    id: "https://hexagonmath.org/2612.08275"
+    type: paper
+    location: "Hexagon 2612.08275, version 1, December 2026"
+    relationship: formalizes
+    note: >-
+      The statements have the numbers of version 1. The paper is not peer reviewed. Its introduction
+      says what was known before.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "Relations between condition numbers and the convergence of the Jacobi method for real positive definite matrices"
+    authors:
+      - "Mario Arioli"
+      - "Francesco Romani"
+    id: "https://doi.org/10.1007/BF01400253"
+    type: paper
+    location: "Numer. Math. 46 (1985), 31-42"
+    relationship: background
+    note: >-
+      Has the bound without rounding: for a 4x4 matrix of this kind the iteration can fail to converge
+      only if the condition number is at least 3. The proofs here do not use it.
+  - title: "A mixed-precision model for matrix-splitting methods"
+    authors:
+      - "Neil Lindquist"
+      - "David Appelhans"
+      - "Charles W. Jackson"
+      - "Joseph M. Derlaga"
+    id: "https://arxiv.org/abs/2610.06414"
+    type: paper
+    location: "arXiv:2610.06414, 2026"
+    relationship: background
+    note: "Studies iterations of this kind when the matrix is stored in a lower precision."
+  - title: "Mixed-precision stationary iterations"
+    authors:
+      - "Ichitaro Yamazaki"
+      - "Daniel B. Szyld"
+    id: "https://arxiv.org/abs/2612.03055"
+    type: paper
+    location: "arXiv:2612.03055, 2026"
+    relationship: background
+    note: "Studies stationary iterations that use more than one precision."
+  - title: "Exploiting lower precision arithmetic in solving symmetric positive definite linear systems and least squares problems"
+    authors:
+      - "Nicholas J. Higham"
+      - "Srikara Pranesh"
+    id: "https://doi.org/10.1137/19M1298263"
+    type: paper
+    location: "SIAM J. Sci. Comput. 43 (2021), A258-A277"
+    relationship: background
+    note: "Rounding a positive definite matrix to a lower precision before it is used in a solver."
+
+related_formalizations:
+  - id: "https://doi.org/10.1007/978-3-031-42753-4_14"
+    relationship: independent
+    note: >-
+      "Verified Correctness, Accuracy, and Convergence of a Stationary Iterative Linear Solver: Jacobi
+      Method" by Tekriwal, Appel, Kellison, Bindel and Jeannin (CICM 2023), in Coq. It proves that a C
+      program for the Jacobi iteration in floating-point arithmetic is correct and converges, under
+      conditions on the matrix. The iteration here is exact and only the matrix is rounded.
+  - id: "https://github.com/NLA-lib/NLAlib"
+    relationship: independent
+    note: >-
+      A Lean library for numerical linear algebra. It has the convergence of the Jacobi iteration for
+      strictly diagonally dominant matrices (NLAlib/Matrix/Spectral/SpectralRadius.lean), without
+      rounding.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: independent
+    note: >-
+      Has the Jacobi iteration for triangular matrices in Lean
+      (PaperLib/NumericalAnalysis/LinearAlgebra/TriangularJacobi.lean), without rounding.
+
+status:
+  scope: >-
+    Formalized, with the numbers of version 1 of the paper: Theorem 1, with the part on inputs whose
+    entries have at most q bits for some q >= p + 3, and Theorem 2, with the pattern of the rounded entries. Both are proved in full
+    for real matrices, together with Lemma 4, on which they rest (JacobiStorage.reduction in the
+    library, not a compared statement). Not formalized: Theorem 3, the exact minimiser for binary64
+    matrices stored as binary16, which rests on a computation in exact fractions; the case of inputs
+    with at most p + 1 or p + 2 bits; the numerical values in the table; the remarks at the end of the paper;
+    the bound of Arioli and Romani. Matrices of other sizes and p below 4 are not treated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude wrote the Lean definitions, statements and proofs and the documentation, and ran Lean and
+        nanoda on a laptop. It also found Theorems 1 and 2 and their proofs. A small script wrote out
+        some of the case distinctions.
+      cost:
+        wall_time: "about three hours, 26 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "laptop with 10 CPU cores and 16 GB of memory, no GPU used"
+    - method: agent
+      models: ["GPT (OpenAI)"]
+      framework: "ChatGPT and Codex"
+      tool_setup: >-
+        GPT found the effect for binary16 that led to the theorems. It reviewed the proofs of the paper
+        and compared the Lean definitions and statements with the paper.
+    - method: agent
+      models: ["Gemini (Google)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Gemini compared Challenge.lean, this file and the README with each other and with the paper.
+  spend_usd: "subscription-based"
+  notes: >-
+    From the paper's section on the use of AI tools: "I designed the AI orchestration, including the
+    instructions and verification steps used throughout the research. OpenAI's GPT found the effect for
+    binary16, the matrix in Theorem 3 and a first proof of its minimality. Anthropic's Claude checked
+    that proof with programs of its own, found Theorems 1 and 2 and their proofs, wrote the text, and
+    wrote the proofs in Lean. GPT then reviewed the theorems, the proofs, the programs for Theorem 3 and
+    the statements in Lean. The copies it was given had five deliberate errors, and it found all five."
+
+fidelity:
+  divergences: >-
+    (1) The condition number is defined as the largest over the smallest eigenvalue. For a symmetric
+    positive definite matrix this is the condition number in the 2-norm, as in the paper. (2) The Jacobi
+    iteration is not written as a sequence of vectors. As in the paper, it converges when all
+    eigenvalues of 1 - A are less than 1 in absolute value; a crossing has an eigenvalue of
+    1 - store p A that is greater than 1 in absolute value. (3) The infimum is an infimum of real
+    numbers, which is 0 for an empty set in Mathlib. The values in the theorems are positive, so
+    crossings exist. (4) The number p' of bits of the inputs is called q in Lean. No other difference is
+    known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic)"
+    - "GPT (OpenAI)"
+    - "Gemini (Google)"
+  notes: >-
+    Claude, GPT and Gemini compared the Lean definitions and statements with those of the paper and found
+    no difference in content apart from the ones listed under fidelity. No person has compared the Lean
+    code with the paper line by line. The author has read and checked the paper and its proofs, not the
+    Lean proofs.
+
+alignment:
+  namespace: "JacobiStorage"
+  statements:
+    - source: "Theorem 1, first part"
+      lean: "JacobiStorage.theorem_1"
+      module: "Solution"
+      status: "proved"
+      note: "The value of the infimum for even p, and that no crossing attains it."
+    - source: "Theorem 1, inputs with at most p' bits, p' >= p + 3"
+      lean: "JacobiStorage.theorem_1_bits"
+      module: "Solution"
+      status: "proved"
+      note: "The minimum, and exactly which matrices attain it, in both directions."
+    - source: "Theorem 2, the two bounds"
+      lean: "JacobiStorage.theorem_2"
+      module: "Solution"
+      status: "proved"
+      note: "The same statement."
+    - source: "Theorem 2, the rounded pattern"
+      lean: "JacobiStorage.theorem_2_pattern"
+      module: "Solution"
+      status: "proved"
+      note: "The permutation is given by four different indices i, j, k, l, and the signs by a vector e."
+
+acknowledgements: >-
+  Lean 4 and Mathlib. The script scripts/verify-comparator.sh comes from the Palomar template. No code
+  was taken from the related formalizations; they were found when the proofs here were finished.

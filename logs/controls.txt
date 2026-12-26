@@ -1,0 +1,15 @@
+Controls for `logs/comparator.txt`: `scripts/controls.py` on GitHub, 26 December 2026, Lean 4.37.0-rc1.  The changed copies
+of `Challenge.lean` and the false proof have to be refused.  The file as it is and the copy where only a comment changed
+have to be accepted.
+
+Challenge.lean as it is                                 accepted: Your solution is okay!
+Theorem 1: 2^(p+3) + 1 changed to 2^(p+3) + 2           refused: error: Challenge and solution theorem statement do not match: 'JacobiStorage.theorem_1'
+Theorem 1, inputs: q >= p + 3 changed to q >= p + 2     refused: error: Challenge and solution theorem statement do not match: 'JacobiStorage.theorem_1_bits'
+Theorem 2: 5/D^2 changed to 4/D^2                       refused: error: Challenge and solution theorem statement do not match: 'JacobiStorage.theorem_2'
+Theorem 2, pattern: no bound on the condition number    refused: error: Challenge and solution theorem statement do not match: 'JacobiStorage.theorem_2_pattern'
+definition: ties go to odd                              refused: error: Const does not match between challenge and target 'JacobiStorage.roundEven'
+definition: no convergence needed before rounding       refused: error: Const does not match between challenge and target 'JacobiStorage.Crossing.mk'
+only a comment changed                                  accepted: Your solution is okay!
+false proof of Theorem 2, Lean                          refused: Lean default kernel rejected the solution
+false proof of Theorem 2, nanoda                        refused: nanoda kernel rejected the solution
+false proof of Theorem 2, con-ron                       refused: con-ron kernel rejected the solution
